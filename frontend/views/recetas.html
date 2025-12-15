@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recetas - FocusOne</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+    
+    .header-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .receta-destacada {
+        background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 15px 35px rgba(245,87,108,0.3);
+        text-align: center;
+    }
+    
+    .receta-destacada h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    
+    .receta-destacada p {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        opacity: 0.95;
+    }
+    
+    .filtros-container {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .filter-btn {
+        margin: 0.25rem;
+        border-radius: 20px;
+        padding: 0.5rem 1.5rem;
+        border: 2px solid #f5576c;
+        background: white;
+        color: #f5576c;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .filter-btn:hover, .filter-btn.active {
+        background: #f5576c;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(245,87,108,0.3);
+    }
+    
+    .recetas-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+    
+    .receta-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .receta-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    
+    .receta-imagen {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+    }
+    
+    .receta-contenido {
+        padding: 1.5rem;
+    }
+    
+    .receta-card .categoria-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        background: rgba(255,255,255,0.95);
+        color: #f5576c;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .receta-card h4 {
+        color: #f5576c;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+        font-size: 1.3rem;
+    }
+    
+    .receta-card p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .receta-ingredientes {
+        background: #f8f9fa;
+        padding: 0.8rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        font-size: 0.85rem;
+        color: #555;
+        max-height: 80px;
+        overflow-y: auto;
+    }
+    
+    .receta-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid #eee;
+        margin-top: 1rem;
+    }
+    
+    .receta-footer small {
+        color: #999;
+        font-size: 0.85rem;
+    }
+    
+    .calorias-badge {
+        background: #fff3cd;
+        color: #856404;
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+    /* Estilos del Carrusel */
+    .recetas-dia-container {
+        position: relative;
+    }
+
+    .carousel-wrapper {
+        position: relative;
+        padding: 0 3rem;
+    }
+
+    .carousel-container {
+        display: flex;
+        gap: 1.5rem;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        padding: 1rem 0;
+        scrollbar-width: none; /* Firefox */
+    }
+
+    .carousel-container::-webkit-scrollbar {
+        display: none; /* Chrome, Safari */
+    }
+
+    .receta-dia-card {
+        min-width: 280px;
+        max-width: 280px;
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .receta-dia-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    }
+
+    .receta-dia-card .categoria-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+        text-align: center;
+    }
+
+    .receta-dia-card h5 {
+        color: #333;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    .receta-dia-card .titulo-receta {
+        color: #f5576c;
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+        text-align: center;
+        min-height: 50px;
+    }
+
+    .receta-dia-card .descripcion-receta {
+        color: #666;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+        max-height: 100px;
+        overflow-y: auto;
+    }
+
+    .receta-dia-card .calorias {
+        text-align: center;
+        font-weight: 600;
+        color: #856404;
+        background: #fff3cd;
+        padding: 0.5rem;
+        border-radius: 10px;
+        font-size: 0.9rem;
+    }
+
+    .carousel-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255,255,255,0.9);
+        border: none;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        color: #f5576c;
+        cursor: pointer;
+        z-index: 10;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .carousel-nav:hover {
+        background: #f5576c;
+        color: white;
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .carousel-nav.prev {
+        left: 0;
+    }
+
+    .carousel-nav.next {
+        right: 0;
+    }
+
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <div class="header-card">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-1"><i class="bi bi-egg-fried text-danger"></i> Recetas Saludables</h1>
+                <p class="text-muted mb-0">Nutrición deliciosa para tu bienestar</p>
+            </div>
+            <a href="/frontend/dashboard.html" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+    </div>
+
+    <!-- Recetas del Día por Categoría - Carrusel -->
+    <div class="recetas-dia-container mb-4">
+        <h3 class="text-white text-center mb-3"><i class="bi bi-calendar-check"></i> Recetas del Día</h3>
+        <div class="carousel-wrapper">
+            <button class="carousel-nav prev" onclick="moverCarrusel(-1)">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <div class="carousel-container" id="carruselRecetas">
+                <!-- Las 5 cards se cargarán dinámicamente -->
+            </div>
+            <button class="carousel-nav next" onclick="moverCarrusel(1)">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filtros-container">
+        <h6 class="text-muted mb-2"><i class="bi bi-funnel"></i> Filtrar por Categoría:</h6>
+        <button class="filter-btn active" data-categoria="todas" onclick="filtrarPorCategoria('todas')">Todas</button>
+        <button class="filter-btn" data-categoria="desayuno" onclick="filtrarPorCategoria('desayuno')">🌅 Desayuno</button>
+        <button class="filter-btn" data-categoria="almuerzo" onclick="filtrarPorCategoria('almuerzo')">🍽️ Almuerzo</button>
+        <button class="filter-btn" data-categoria="cena" onclick="filtrarPorCategoria('cena')">🌙 Cena</button>
+        <button class="filter-btn" data-categoria="snack" onclick="filtrarPorCategoria('snack')">🍎 Snack</button>
+        <button class="filter-btn" data-categoria="postre" onclick="filtrarPorCategoria('postre')">🍰 Postre</button>
+    </div>
+
+    <!-- Grid de Recetas -->
+    <div class="recetas-grid" id="recetasGrid">
+        <div class="text-center text-white">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/frontend/js/helpers.js"></script>
+<script src="/frontend/js/recetas.js"></script>
+</body>
+</html>
+    <th>Título</th>
+    <th>Calorías</th>
+    <th>Categoría</th>
+    <th>Fecha</th>
+</tr>
+</thead>
+<tbody id="tablaRecetas"></tbody>
+</table>
+
+<script src="/frontend/js/recetas.js"></script>
+</body>
+</html>
+

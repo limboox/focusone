@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>FocusOne - Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Core helpers y lógica del panel admin -->
+  <script defer src="js/helpers.js"></script>
+  <script defer src="js/admin.js"></script>
+  <!-- Módulos específicos del panel admin -->
+  <script defer src="js/admin_frases.js"></script>
+  <script defer src="js/admin_lectura.js"></script>
+  <script defer src="js/admin_recetas.js"></script>
+  <script defer src="js/admin_rutinas.js"></script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fondo galaxia animado */
+    .galaxy-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2c3e50, #34495e, #2c3e50);
+      z-index: -2;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background: linear-gradient(135deg, #2c3e50, #34495e, #2c3e50); }
+      50% { background: linear-gradient(135deg, #34495e, #2c3e50, #34495e); }
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 4s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Navbar mejorado */
+    .navbar-custom {
+      background: rgba(52, 73, 94, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 15px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar-brand-custom {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .brand-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+    }
+
+    .btn-logout-custom {
+      background: rgba(231, 76, 60, 0.2);
+      border: 1px solid rgba(231, 76, 60, 0.5);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .btn-logout-custom:hover {
+      background: rgba(231, 76, 60, 0.4);
+      transform: translateY(-2px);
+      color: white;
+    }
+
+    /* Contenedor principal */
+    .main-container {
+      max-width: 1400px;
+      margin: 40px auto;
+      padding: 0 30px 50px;
+    }
+
+    .title {
+      text-align: center;
+      color: white;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 35px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tabs mejorados */
+    .nav-tabs {
+      border-bottom: none;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .nav-tabs .nav-link {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 12px 25px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .nav-tabs .nav-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .nav-tabs .nav-link.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Panel sections */
+    .admin-panel, .panel-section {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      animation: slideUp 0.6s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .title-sm {
+      font-size: 24px;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 25px;
+    }
+
+    .panel-section h2 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 25px;
+    }
+
+    /* Cards mejorados */
+    .card, .form-card {
+      background: rgba(248, 249, 250, 0.9);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Botones mejorados */
+    .btn {
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #27ae60, #229954);
+      box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+    }
+
+    .btn-success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(39, 174, 96, 0.4);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    }
+
+    .btn-light {
+      background: white;
+      color: #2c3e50;
+      border: 2px solid #e0e0e0;
+    }
+
+    .btn-light:hover {
+      background: #f8f9fa;
+      border-color: #667eea;
+      color: #667eea;
+    }
+
+    /* Tablas mejoradas */
+    .table {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .table thead {
+      background: linear-gradient(135deg, #34495e, #2c3e50);
+      color: white;
+    }
+
+    .table thead th {
+      border: none;
+      padding: 15px;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .table tbody tr {
+      transition: all 0.2s ease;
+    }
+
+    .table tbody tr:hover {
+      background: rgba(102, 126, 234, 0.05);
+      transform: scale(1.01);
+    }
+
+    .table tbody td {
+      padding: 15px;
+      vertical-align: middle;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    /* Form controls */
+    .form-control, select.form-control {
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 10px 15px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    label {
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Badge personalizados */
+    .badge {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Mensajes */
+    .text-muted {
+      color: #7f8c8d !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-container {
+        padding: 0 15px 30px;
+      }
+
+      .nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+      }
+
+      .admin-panel, .panel-section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fondo galaxia -->
+  <div class="galaxy-bg"></div>
+  <div class="stars" id="stars"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar-custom">
+    <div class="container-fluid" style="max-width: 1400px; margin: 0 auto; padding: 0 30px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        <div class="navbar-brand-custom">
+          <div class="brand-icon">⚙️</div>
+          <span>Panel de Administración</span>
+        </div>
+        <div>
+          <button id="btnLogout" class="btn-logout-custom">
+            <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-container">
+    <div class="title">Control Total del Sistema</div>
+
+    <ul class="nav nav-tabs" id="adminTabs">
+      <li class="nav-item">
+        <a class="nav-link active" data-target="#panelUsers" href="#">
+          <i class="bi bi-people-fill"></i> Usuarios
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-target="#panelFrases" href="#">
+          <i class="bi bi-chat-quote-fill"></i> Frases
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-target="#panelLecturas" href="#">
+          <i class="bi bi-book-fill"></i> Lecturas
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-target="#panelRutinas" href="#">
+          <i class="bi bi-lightning-fill"></i> Rutinas
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-target="#panelRecetas" href="#">
+          <i class="bi bi-egg-fried"></i> Recetas
+        </a>
+      </li>
+    </ul>
+
+    <div id="panelUsers" class="admin-panel">
+      <div class="title-sm">Gestión de Usuarios</div>
+      <div class="form-card" id="userPanel" style="width: 100%; margin-bottom: 20px; display: none;">
+      <h2 id="panelTitle">Agregar usuario</h2>
+      <div style="display:flex; gap:12px; margin-bottom:10px;">
+        <input id="uNombre" placeholder="Nombre" />
+        <input id="uCorreo" placeholder="Correo" />
+      </div>
+      <div style="display:flex; gap:12px; margin-bottom:10px;">
+        <input id="uClave" placeholder="Contraseña (dejar vacío para no cambiar)" />
+        <select id="uRol">
+          <option value="usuario">Usuario</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:12px;">
+        <button id="btnSaveUser" class="btn btn-success">Guardar</button>
+        <button id="btnCancelUser" class="btn btn-secondary">Cancelar</button>
+      </div>
+      <div id="msgPanel" style="margin-top:10px; color: red;"></div>
+    </div>
+
+      <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <button id="btnAddUser" class="btn btn-light">+ Agregar usuario</button>
+        <div class="text-muted">Solo administradores pueden ver este panel</div>
+      </div>
+
+      <div style="width:100%;">
+        <table class="table table-striped table-bordered mt-3" id="tablaUsuarios">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Rol</th>
+              <th>Creado en</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================================
+     PANEL: ADMINISTRAR FRASES
+================================= -->
+<section id="panelFrases" class="panel-section" style="display:none">
+  <h2 class="mb-3">Frases motivacionales</h2>
+
+  <button id="btnAddFrase" class="btn btn-success mb-3">➕ Nueva frase</button>
+
+  <!-- Formulario -->
+  <div id="fraseFormCard" class="card p-3 mb-4" style="display:none">
+    <h4 id="formTitleFrase">Agregar frase</h4>
+    <form id="formFraseAdmin">
+
+      <label class="mt-2">Texto de la Frase</label>
+      <textarea id="f_texto" class="form-control" rows="3" required placeholder="Escribe la frase motivacional..."></textarea>
+
+      <label class="mt-2">Autor (opcional)</label>
+      <input id="f_autor" type="text" class="form-control" placeholder="Ej: Steve Jobs">
+
+      <label class="mt-2">Categoría</label>
+      <select id="f_categoria" class="form-control">
+        <option value="">Sin categoría</option>
+        <option value="motivacion">Motivación</option>
+        <option value="exito">Éxito</option>
+        <option value="perseverancia">Perseverancia</option>
+        <option value="sabiduria">Sabiduría</option>
+      </select>
+
+      <label class="mt-2">
+        <i class="bi bi-calendar-event"></i> Fecha de Publicación (opcional)
+      </label>
+      <input id="f_fecha_publicacion" type="datetime-local" class="form-control">
+      <small class="text-muted">
+        Si dejas vacío, se publicará inmediatamente. 
+        Si programas una fecha futura, se publicará automáticamente en esa fecha.
+      </small>
+
+      <div id="fraseMsg" class="mt-2"></div>
+
+      <button type="submit" class="btn btn-primary mt-3">
+        <i class="bi bi-save"></i> Guardar
+      </button>
+      <button type="button" id="btnCancelFrase" class="btn btn-secondary mt-3">Cancelar</button>
+    </form>
+  </div>
+
+  <!-- Tabla -->
+  <table class="table table-bordered" id="tablaFrasesAdmin">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Texto</th>
+        <th>Autor</th>
+        <th>Categoría</th>
+        <th>Publicación</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+</section>
+
+<!-- ==========================================
+     PANEL: ADMINISTRAR LECTURAS
+============================================== -->
+<section id="panelLecturas" class="panel-section" style="display:none">
+  <h2 class="mb-3">Biblioteca de Lecturas</h2>
+  <p class="text-muted small">⏰ Programa cuándo se publicarán tus lecturas del día. Deja la fecha vacía para publicación inmediata.</p>
+
+  <button id="btnAddLectura" class="btn btn-success mb-3">➕ Nueva lectura</button>
+
+  <!-- FORMULARIO -->
+  <div id="lecturaFormCard" class="card p-3 mb-4" style="display:none">
+    <h4 id="formTitleLectura">Agregar lectura</h4>
+    <form id="formLecturaAdmin">
+
+      <label class="mt-2">Título del Libro</label>
+      <input id="lec_titulo" class="form-control" required>
+
+      <label class="mt-2">Autor</label>
+      <input id="lec_autor" class="form-control" required>
+
+      <label class="mt-2">Descripción / Resumen</label>
+      <textarea id="lec_descripcion" class="form-control" rows="3" required></textarea>
+
+      <div class="row">
+        <div class="col-md-6">
+          <label class="mt-2">Género</label>
+          <select id="lec_genero" class="form-control" required>
+            <option value="">Seleccionar género</option>
+            <option value="desarrollo personal">Desarrollo Personal</option>
+            <option value="negocios">Negocios</option>
+            <option value="ficcion">Ficción</option>
+            <option value="biografia">Biografía</option>
+            <option value="ciencia">Ciencia</option>
+            <option value="autoayuda">Autoayuda</option>
+            <option value="historia">Historia</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="mt-2">Páginas</label>
+          <input id="lec_paginas" type="number" min="1" class="form-control" placeholder="Ej: 250">
+        </div>
+      </div>
+
+      <label class="mt-2">Fecha de Publicación</label>
+      <input type="datetime-local" id="lec_fecha_publicacion" class="form-control">
+      <small class="text-muted">Opcional: deja vacío para publicar de inmediato</small>
+
+      <div id="lecturaMsg" class="mt-2"></div>
+
+      <button type="submit" class="btn btn-primary mt-3">Guardar</button>
+      <button type="button" id="btnCancelLectura" class="btn btn-secondary mt-3">Cancelar</button>
+    </form>
+  </div>
+
+  <!-- TABLA -->
+  <table class="table table-bordered" id="tablaLecturasAdmin">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Género</th>
+        <th>Páginas</th>
+        <th>Publicación</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+</section>
+
+<!-- ==========================================
+     PANEL: ADMINISTRAR RUTINAS
+============================================== -->
+<section id="panelRutinas" class="panel-section" style="display:none">
+  <h2 class="mb-3">Rutinas de Ejercicio</h2>
+  <p class="text-muted small">⏰ Programa cuándo se publicarán tus rutinas. Deja la fecha vacía para publicación inmediata.</p>
+
+  <button id="btnAddRutina" class="btn btn-success mb-3">➕ Nueva rutina</button>
+
+  <!-- FORMULARIO -->
+  <div id="rutinaFormCard" class="card p-3 mb-4" style="display:none">
+    <h4 id="formTitleRutina">Agregar rutina</h4>
+    <form id="formRutinaAdmin">
+
+      <label class="mt-2">Título</label>
+      <input id="r_titulo" class="form-control" required>
+
+      <label class="mt-2">Descripción</label>
+      <textarea id="r_descripcion" class="form-control" rows="3" required></textarea>
+
+      <div class="row">
+        <div class="col-md-6">
+          <label class="mt-2">Tipo de Rutina</label>
+          <select id="r_tipo" class="form-control" required>
+            <option value="">Seleccionar tipo</option>
+            <option value="cardio">Cardio</option>
+            <option value="fuerza">Fuerza</option>
+            <option value="flexibilidad">Flexibilidad</option>
+            <option value="hiit">HIIT</option>
+            <option value="yoga">Yoga</option>
+            <option value="pilates">Pilates</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="mt-2">Nivel</label>
+          <select id="r_nivel" class="form-control" required>
+            <option value="">Seleccionar nivel</option>
+            <option value="principiante">Principiante</option>
+            <option value="intermedio">Intermedio</option>
+            <option value="avanzado">Avanzado</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="mt-2">URL de Animación/GIF</label>
+      <input type="url" id="r_imagen_url" class="form-control" placeholder="https://ejemplo.com/animacion-ejercicio.gif">
+      <small class="text-muted">Opcional: URL de GIF o imagen animada mostrando cómo hacer el ejercicio</small>
+
+      <label class="mt-2">Fecha de Publicación</label>
+      <input type="datetime-local" id="r_fecha_publicacion" class="form-control">
+      <small class="text-muted">Opcional: deja vacío para publicar de inmediato</small>
+
+      <div id="rutinaMsg" class="mt-2"></div>
+
+      <button type="submit" class="btn btn-primary mt-3">Guardar</button>
+      <button type="button" id="btnCancelRutina" class="btn btn-secondary mt-3">Cancelar</button>
+    </form>
+  </div>
+
+  <!-- TABLA -->
+  <table class="table table-bordered" id="tablaRutinasAdmin">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Tipo</th>
+        <th>Nivel</th>
+        <th>Publicación</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+</section>
+
+<!-- ==========================================
+     PANEL: ADMINISTRAR RECETAS
+============================================== -->
+<section id="panelRecetas" class="panel-section" style="display:none">
+  <h2 class="mb-3">Recetas Saludables</h2>
+  <p class="text-muted small">⏰ Programa cuándo se publicarán tus recetas del día. Deja la fecha vacía para publicación inmediata.</p>
+
+  <button id="btnAddReceta" class="btn btn-success mb-3">➕ Nueva receta</button>
+
+  <!-- FORMULARIO -->
+  <div id="recetaFormCard" class="card p-3 mb-4" style="display:none">
+    <h4 id="formTitleReceta">Agregar receta</h4>
+    <form id="formRecetaAdmin">
+
+      <label class="mt-2">Título</label>
+      <input id="rec_titulo" class="form-control" required>
+
+      <label class="mt-2">Descripción</label>
+      <textarea id="rec_descripcion" class="form-control" rows="2" required></textarea>
+
+      <div class="row">
+        <div class="col-md-6">
+          <label class="mt-2">Categoría</label>
+          <select id="rec_categoria" class="form-control" required>
+            <option value="">Seleccionar categoría</option>
+            <option value="desayuno">Desayuno</option>
+            <option value="almuerzo">Almuerzo</option>
+            <option value="cena">Cena</option>
+            <option value="snack">Snack</option>
+            <option value="postre">Postre</option>
+            <option value="bebida">Bebida</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="mt-2">Calorías (kcal)</label>
+          <input id="rec_calorias" type="number" min="0" class="form-control" placeholder="Ej: 350">
+        </div>
+      </div>
+
+      <label class="mt-2">Ingredientes</label>
+      <textarea id="rec_ingredientes" class="form-control" rows="3" placeholder="Ejemplo: 2 huevos, 1 taza de avena, 1 plátano..."></textarea>
+
+      <label class="mt-2">Imagen (URL)</label>
+      <input id="rec_imagen" class="form-control" placeholder="https://ejemplo.com/imagen.jpg">
+
+      <label class="mt-2">Fecha de Publicación</label>
+      <input type="datetime-local" id="rec_fecha_publicacion" class="form-control">
+      <small class="text-muted">Opcional: deja vacío para publicar de inmediato</small>
+
+      <div id="recetaMsg" class="mt-2"></div>
+
+      <button type="submit" class="btn btn-primary mt-3">Guardar</button>
+      <button type="button" id="btnCancelReceta" class="btn btn-secondary mt-3">Cancelar</button>
+    </form>
+  </div>
+
+  <!-- TABLA -->
+  <table class="table table-bordered" id="tablaRecetasAdmin">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Categoría</th>
+        <th>Calorías</th>
+        <th>Publicación</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+</section>
+
+  </div>
+
+  <script>
+    // Generar estrellas animadas
+    const starsContainer = document.getElementById('stars');
+    const starCount = 120;
+
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 4 + 's';
+      star.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      starsContainer.appendChild(star);
+    }
+  </script>
+</body>
+</html>
+

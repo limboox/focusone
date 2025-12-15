@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finanzas Personales - FocusOne</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+    
+    .header-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .calculadora-card {
+        background: linear-gradient(135deg, #38f9d7 0%, #43e97b 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 15px 35px rgba(67,233,123,0.3);
+    }
+    
+    .calculadora-card h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    
+    .input-group-custom {
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .input-group-custom label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+    
+    .input-group-custom input,
+    .input-group-custom select {
+        width: 100%;
+        padding: 0.8rem;
+        border: 2px solid rgba(255,255,255,0.3);
+        border-radius: 8px;
+        background: rgba(255,255,255,0.9);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .input-group-custom input:focus,
+    .input-group-custom select:focus {
+        outline: none;
+        border-color: white;
+        background: white;
+    }
+    
+    .resultado-card {
+        background: white;
+        color: #333;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-top: 1.5rem;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    
+    .resultado-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        margin-bottom: 0.8rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+        border-left: 4px solid;
+    }
+    
+    .resultado-item.necesidades {
+        border-left-color: #dc3545;
+    }
+    
+    .resultado-item.gustos {
+        border-left-color: #ffc107;
+    }
+    
+    .resultado-item.ahorro {
+        border-left-color: #28a745;
+    }
+    
+    .resultado-item.gastos {
+        border-left-color: #6c757d;
+    }
+    
+    .resultado-label {
+        font-weight: 600;
+        font-size: 1rem;
+    }
+    
+    .resultado-monto {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #43e97b;
+    }
+    
+    .metodos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+    
+    .metodo-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: 2px solid transparent;
+    }
+    
+    .metodo-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(67,233,123,0.2);
+        border-color: #43e97b;
+    }
+    
+    .metodo-card.active {
+        border-color: #43e97b;
+        background: linear-gradient(135deg, rgba(67,233,123,0.1) 0%, rgba(56,249,215,0.1) 100%);
+    }
+    
+    .metodo-icono {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+        text-align: center;
+    }
+    
+    .metodo-titulo {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+    
+    .metodo-badge {
+        display: inline-block;
+        background: #43e97b;
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    
+    .metodo-descripcion {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .metodo-como {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        border-left: 3px solid #43e97b;
+    }
+    
+    .metodo-como h6 {
+        font-weight: 700;
+        color: #43e97b;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .metodo-para {
+        color: #999;
+        font-size: 0.85rem;
+        font-style: italic;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #eee;
+    }
+    
+    .btn-calcular {
+        background: white;
+        color: #43e97b;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+        margin-top: 1rem;
+    }
+    
+    .btn-calcular:hover {
+        background: #f8f9fa;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <div class="header-card">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-1"><i class="bi bi-piggy-bank text-success"></i> Métodos de Ahorro</h1>
+                <p class="text-muted mb-0">Aprende estrategias efectivas para administrar tu dinero</p>
+            </div>
+            <a href="/frontend/dashboard.html" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+    </div>
+
+    <!-- Calculadora Interactiva -->
+    <div class="calculadora-card">
+        <h3><i class="bi bi-calculator"></i> Calculadora de Ahorro</h3>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="input-group-custom">
+                    <label><i class="bi bi-cash-stack"></i> Ingreso Mensual</label>
+                    <input type="number" id="ingresoMensual" placeholder="Ejemplo: 3000" min="0">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="input-group-custom">
+                    <label><i class="bi bi-bookmark-star"></i> Método de Ahorro</label>
+                    <select id="metodoSeleccionado">
+                        <option value="50-30-20">50/30/20</option>
+                        <option value="80-20">80/20</option>
+                        <option value="kakebo">Kakebo</option>
+                        <option value="sobres">Método Sobres</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="input-group-custom">
+                    <label><i class="bi bi-calendar3"></i> Periodicidad</label>
+                    <select id="periodicidad">
+                        <option value="mensual">Mensual</option>
+                        <option value="quincenal">Quincenal</option>
+                        <option value="semanal">Semanal</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-calcular" onclick="calcularAhorro()">
+            <i class="bi bi-graph-up-arrow"></i> Calcular Distribución
+        </button>
+
+        <div id="resultadoCalculo" style="display:none;">
+            <div class="resultado-card">
+                <h5 class="mb-3 text-center"><strong id="periodoTexto">Distribución Mensual</strong></h5>
+                <div id="resultadoItems"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Métodos de Ahorro -->
+    <div class="metodos-grid" id="metodosGrid">
+        <!-- Los métodos se cargarán dinámicamente -->
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/frontend/js/finanzas.js"></script>
+</body>
+</html>

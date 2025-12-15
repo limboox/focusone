@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Progreso Físico</title>
+<link rel="stylesheet" href="/frontend/css/style.css">
+</head>
+<body>
+
+<h2>Progreso Físico</h2>
+
+<form id="formProgreso">
+    <input type="date" id="fecha" required>
+    <input type="number" id="peso" placeholder="Peso (kg)">
+    <input type="number" id="cintura" placeholder="Cintura (cm)">
+    <input type="number" id="pecho" placeholder="Pecho (cm)">
+    <input type="number" id="brazo" placeholder="Brazo (cm)">
+    <textarea id="meta" placeholder="Meta"></textarea>
+    <textarea id="observaciones" placeholder="Observaciones"></textarea>
+    <button type="submit">Guardar</button>
+</form>
+
+<h3>Registros</h3>
+
+<table>
+<thead>
+<tr>
+    <th>Fecha</th>
+    <th>Peso</th>
+    <th>Cintura</th>
+    <th>Pecho</th>
+    <th>Brazo</th>
+</tr>
+</thead>
+<tbody id="tablaProgreso"></tbody>
+</table>
+
+<script src="/frontend/js/progreso.js"></script>
+</body>
+</html>

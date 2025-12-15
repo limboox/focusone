@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusOne - Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fondo galaxia animado */
+        .galaxy-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3c72, #2a5298, #1e3c72);
+            z-index: -2;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background: linear-gradient(135deg, #1e3c72, #2a5298, #1e3c72); }
+            50% { background: linear-gradient(135deg, #2a5298, #1e3c72, #2a5298); }
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Header con efecto glassmorphism */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Contenedor principal */
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px 50px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome h1 {
+            color: white;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+        }
+
+        /* Grid de cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .card.gradient {
+            color: white;
+            border: none;
+        }
+
+        .card.gradient h3,
+        .card.gradient p {
+            color: white;
+        }
+
+        .icono {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 15px 0 10px;
+            color: #333;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 215, 0, 0.9);
+            color: #333;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .welcome h1 {
+                font-size: 32px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Fondo galaxia -->
+    <div class="galaxy-bg"></div>
+    <div class="stars" id="stars"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🎯</div>
+                <span class="logo-text">FocusOne</span>
+            </div>
+            <div class="user-info">
+                <span id="userName">👤 Usuario</span>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="bi bi-box-arrow-right"></i> Salir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="contenedor">
+        <div class="welcome">
+            <h1>¡Bienvenido a tu Dashboard!</h1>
+            <p>Selecciona un módulo para comenzar tu transformación</p>
+        </div>
+
+        <div class="grid">
+            <!-- Frases -->
+            <div class="card gradient" onclick="abrir('frases.html')" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="icono">✨</div>
+                <h3>Frases Motivacionales</h3>
+                <p>Inspiración diaria para tu éxito y crecimiento</p>
+            </div>
+
+            <!-- Rutinas -->
+            <div class="card gradient" onclick="abrir('rutinas.html')" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="icono">⚡</div>
+                <h3>Rutinas de Ejercicio</h3>
+                <p>Entrena tu cuerpo, fortalece tu mente</p>
+            </div>
+
+            <!-- Recetas -->
+            <div class="card gradient" onclick="abrir('recetas.html')" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="icono">🍽️</div>
+                <h3>Recetas Saludables</h3>
+                <p>Nutrición balanceada para tu bienestar</p>
+            </div>
+
+            <!-- Lecturas -->
+            <div class="card gradient" onclick="abrir('lecturas.html')" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="icono">📚</div>
+                <h3>Biblioteca Digital</h3>
+                <p>Conocimiento que transforma tu vida</p>
+            </div>
+
+            <!-- Finanzas -->
+            <div class="card gradient" onclick="abrir('finanzas.html')" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                <div class="icono">💰</div>
+                <h3>Finanzas Personales</h3>
+                <p>Controla ingresos, ahorros y gastos</p>
+            </div>
+
+            <!-- Progreso físico - Próximamente -->
+            <div class="card" style="opacity: 0.6; cursor: not-allowed;" onclick="mostrarProximamente()">
+                <span class="card-badge" style="background: rgba(150, 150, 150, 0.9);">Próximamente</span>
+                <div class="icono">📊</div>
+                <h3>Progreso Físico</h3>
+                <p>Monitorea tu evolución corporal</p>
+            </div>
+
+            <!-- Agenda - Próximamente -->
+            <div class="card" style="opacity: 0.6; cursor: not-allowed;" onclick="mostrarProximamente()">
+                <span class="card-badge" style="background: rgba(150, 150, 150, 0.9);">Próximamente</span>
+                <div class="icono">🗓️</div>
+                <h3>Agenda Semanal</h3>
+                <p>Organiza tu tiempo eficientemente</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generar estrellas animadas
+        const starsContainer = document.getElementById('stars');
+        const starCount = 150;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 4 + 's';
+            star.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        function abrir(vista) {
+            window.location.href = "/frontend/views/" + vista;
+        }
+
+        function mostrarProximamente() {
+            alert('🚀 Módulo en desarrollo\n\nEsta funcionalidad estará disponible próximamente.');
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            window.location.href = '/frontend/index.html';
+        }
+
+        // Mostrar nombre de usuario si está disponible
+        const token = localStorage.getItem('token');
+        if (token) {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                if (payload.nombre) {
+                    document.getElementById('userName').textContent = '👤 ' + payload.nombre;
+                }
+            } catch (e) {
+                console.log('Error parsing token');
+            }
+        }
+    </script>
+</body>
+</html>

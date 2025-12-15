@@ -1,0 +1,70 @@
+/* --- GENERAL --- */
+:root{
+  --primary: #0d6efd;
+  --bg: #f3f6fa;
+  --card-radius: 12px;
+  --muted: #6c757d;
+}
+body {
+  margin:0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  transition: background .35s ease;
+}
+
+/* NAV */
+#mainNavbar {
+  background: linear-gradient(90deg,#0d6efd,#0069ff);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+#pageTitle { color: white; margin:0; font-size:1.2rem; font-weight:700; }
+#pageSubtitle { color: rgba(255,255,255,0.9); }
+
+/* PANELS */
+.panel-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  cursor: pointer;
+  transition: transform .22s ease, box-shadow .22s ease;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.6rem;
+}
+.panel-card:hover { transform: translateY(-6px); box-shadow: 0 10px 28px rgba(0,0,0,0.12); }
+.panel-icon { font-size:1.5rem; }
+.panel-count { font-size: 2.1rem; font-weight:700; color:var(--primary); }
+.panel-label { color:var(--muted); font-weight:600; }
+
+/* CARDS */
+.card { border-radius: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.05); border:none; }
+.dash-panel { animation: fadeIn .35s ease both; }
+
+/* THEMES (body classes) */
+body.theme-default { --primary:#0d6efd; background:#f3f6fa; }
+body.theme-rutinas { --primary:#FF5722; background:linear-gradient(180deg,#fff7f0,#fff2ea); }
+body.theme-recetas { --primary:#4CAF50; background:linear-gradient(180deg,#f7fff6,#f0fff1); }
+body.theme-lectura { --primary:#2196F3; background:linear-gradient(180deg,#f0f7ff,#eaf4ff); }
+body.theme-finanzas { --primary:#2E7D32; background:linear-gradient(180deg,#f4fff7,#effff1); }
+body.theme-progreso { --primary:#673AB7; background:linear-gradient(180deg,#fbf8ff,#f3f0ff); }
+body.theme-agenda { --primary:#FBC02D; background:linear-gradient(180deg,#fffdf5,#fff9e6); }
+body.theme-frases { --primary:#E91E63; background:linear-gradient(180deg,#fff5f8,#fff0f5); }
+
+/* Accent usage */
+.panel-count { color: var(--primary); }
+.list-item { background: white; border-radius: 10px; padding:12px; margin-bottom:10px; border-left:6px solid var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+
+/* tables */
+.table thead { background: var(--primary); color: white; }
+.table tbody tr:hover { background: rgba(0,0,0,0.03); }
+
+/* Anim */
+@keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0);} }
+
+/* Responsive tweaks */
+@media (max-width: 768px){
+  .panel-count { font-size: 1.6rem; }
+}

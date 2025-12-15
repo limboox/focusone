@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Agenda Semanal</title>
+<link rel="stylesheet" href="/frontend/css/style.css">
+</head>
+<body>
+
+<h2>Agenda Semanal</h2>
+
+<form id="formAgenda">
+    <select id="dia">
+        <option value="lunes">Lunes</option>
+        <option value="martes">Martes</option>
+        <option value="miércoles">Miércoles</option>
+        <option value="jueves">Jueves</option>
+        <option value="viernes">Viernes</option>
+        <option value="sábado">Sábado</option>
+        <option value="domingo">Domingo</option>
+    </select>
+
+    <input type="text" id="desayuno" placeholder="Desayuno">
+    <input type="text" id="almuerzo" placeholder="Almuerzo">
+    <input type="text" id="refrigerio" placeholder="Refrigerio">
+    <input type="text" id="cena" placeholder="Cena">
+
+    <button type="submit">Guardar</button>
+</form>
+
+<h3>Mi semana</h3>
+
+<table>
+<thead>
+<tr>
+    <th>Día</th>
+    <th>Desayuno</th>
+    <th>Almuerzo</th>
+    <th>Refrigerio</th>
+    <th>Cena</th>
+</tr>
+</thead>
+<tbody id="tablaAgenda"></tbody>
+</table>
+
+<script src="/frontend/js/agenda.js"></script>
+</body>
+</html>

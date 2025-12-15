@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecturas - FocusOne</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+    
+    .header-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .lectura-destacada {
+        background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 15px 35px rgba(79,172,254,0.3);
+        text-align: center;
+    }
+    
+    .lectura-destacada h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    
+    .lectura-destacada p {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        opacity: 0.95;
+    }
+    
+    .filtros-container {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .filter-btn {
+        margin: 0.25rem;
+        border-radius: 20px;
+        padding: 0.5rem 1.5rem;
+        border: 2px solid #4facfe;
+        background: white;
+        color: #4facfe;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .filter-btn:hover, .filter-btn.active {
+        background: #4facfe;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(79,172,254,0.3);
+    }
+    
+    .lecturas-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+    
+    .lectura-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        border-left: 5px solid #4facfe;
+        position: relative;
+    }
+    
+    .lectura-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    
+    .lectura-card .genero-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+    
+    .genero-desarrollo { background: #d1ecf1; color: #0c5460; }
+    .genero-ficcion { background: #f8d7da; color: #721c24; }
+    .genero-negocios { background: #d4edda; color: #155724; }
+    .genero-biografia { background: #fff3cd; color: #856404; }
+    .genero-ciencia { background: #e2e3e5; color: #383d41; }
+    
+    .lectura-card .libro-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+    }
+    
+    .lectura-card h4 {
+        color: #4facfe;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        font-size: 1.4rem;
+    }
+    
+    .lectura-card .autor {
+        color: #666;
+        font-style: italic;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .lectura-card p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .lectura-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid #eee;
+        margin-top: 1rem;
+    }
+    
+    .lectura-footer small {
+        color: #999;
+        font-size: 0.85rem;
+    }
+    
+    .paginas-badge {
+        background: #e7f3ff;
+        color: #0066cc;
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <div class="header-card">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-1"><i class="bi bi-book-fill text-info"></i> Biblioteca de Lecturas</h1>
+                <p class="text-muted mb-0">Expande tu mente con grandes libros</p>
+            </div>
+            <a href="/frontend/dashboard.html" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver
+            </a>
+        </div>
+    </div>
+
+    <!-- Lectura del Día -->
+    <div class="lectura-destacada">
+        <div class="mb-2"><i class="bi bi-book-fill" style="font-size: 2.5rem;"></i></div>
+        <h3>Lectura de Hoy</h3>
+        <p id="lectura-dia-descripcion">Cargando lectura...</p>
+        <button class="btn btn-light btn-lg" onclick="cargarNuevaLectura()">
+            <i class="bi bi-arrow-repeat"></i> Otra Lectura
+        </button>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filtros-container">
+        <h6 class="text-muted mb-2"><i class="bi bi-funnel"></i> Filtrar por Género:</h6>
+        <button class="filter-btn active" onclick="mostrarTodas()">Todos los Géneros</button>
+    </div>
+
+    <!-- Grid de Lecturas -->
+    <div class="lecturas-grid" id="lecturasGrid">
+        <div class="text-center text-white">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/frontend/js/helpers.js"></script>
+<script src="/frontend/js/lecturas.js"></script>
+</body>
+</html>
